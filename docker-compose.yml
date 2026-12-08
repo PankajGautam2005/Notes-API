@@ -1,0 +1,17 @@
+services:
+  postgres:
+    image: postgres:17
+    container_name: notes-postgres
+    restart: unless-stopped
+    # Values come from .env, which Docker Compose reads automatically.
+    environment:
+      POSTGRES_USER: ${DB_USER:?set DB_USER in .env}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?set DB_PASSWORD in .env}
+      POSTGRES_DB: ${DB_NAME:?set DB_NAME in .env}
+    ports:
+      - "${DB_PORT:-5432}:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+volumes:
+  postgres_data:
